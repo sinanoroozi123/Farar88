@@ -1,0 +1,27 @@
+
+name: Build Farar88 Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Get game files
+        uses: actions/checkout@v4
+
+      - name: Create output folder
+        run: mkdir -p build
+
+      - name: Build Android APK
+        run: godot --headless --path . --export-release "Android" build/Farar88.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Farar88-APK
+          path: build/Farar88.apk
